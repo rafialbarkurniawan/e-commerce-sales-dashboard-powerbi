@@ -1,0 +1,34 @@
+E-COMMERCE SALES PERFORMANCE DASHBOARD — TECHNICAL & ANALYTICAL REPORT
+Dataset: Brazilian E-Commerce Public Dataset by Olist (Kaggle, 2016–2018)
+License: CC BY-NC-SA 4.0
+
+1. BUSINESS CONTEXT & DATA MODELING OBJECTIVE
+An e-commerce company aims to evaluate sales performance across products, customers, and transaction timestamps using relational CSV tables from the Olist dataset. Rather than focusing solely on chart creation, the primary analytical challenge is establishing a clear role for each table and defining valid primary-key / foreign-key relationships so aggregations across order-level and item-level records do not distort revenue or order counts.
+
+2. POWER BI ARTIFACT & MODEL INSPECTION SUMMARY
+- Source File Inspected: e-commerce-sales-dashboard.pbix
+- Entities Referenced in PBIX Layout & Visuals:
+  * Orders (order-level attributes such as order_status and order_purchase_timestamp)
+  * OrderItems (item-level transaction rows)
+  * Products (product attributes including product_category_name)
+  * CategoryTranslation (category translation entity hosting key measures in the report visuals: Total Sales, Total Orders, Average Order Value, Total Customers)
+  * Customers (customer location attributes such as customer_state)
+- Technical Note on PBIX Inspection: The report JSON and DiagramLayout structures were readable from the PBIX package, whereas the binary DataModel payload could not be decoded in plain text without Power BI Desktop / tabular analysis tools. Full DAX expressions, exact cardinality/cross-filter settings, and rendered visual values should be verified directly in Power BI Desktop.
+
+3. DASHBOARD STRUCTURE & BUSINESS QUESTIONS COVERED
+- KPI Card Visual (Top): Displays Total Sales, Total Orders, Average Order Value, and Total Customers.
+- Sales Over Time (Line Chart): Tracks Total Sales across Date Hierarchy levels (Year and Month from Orders.order_purchase_timestamp) to address how sales value evolves over time.
+- Sales by Product Category (Clustered Bar Chart): Ranks product categories (Products.product_category_name) by Total Sales in descending order to identify top-performing categories.
+- Orders by Status (Clustered Column Chart): Compares Total Orders across Orders.order_status (sorted descending, configured with a logarithmic value-axis setting in the visual definition) to show order distribution and incomplete/non-delivered statuses.
+- Orders by State (Clustered Bar Chart): Ranks Brazilian states (Customers.customer_state) by Total Orders in descending order to show geographic order concentration.
+
+4. INSIGHTS TO INVESTIGATE & ANALYTICAL GUARDRAILS
+- Growth & Seasonality: Identify periods of growth, slowdown, or peaks across 2016–2018.
+- Category Concentration: Check whether revenue is concentrated in a small subset of product categories.
+- Order Fulfillment & Incomplete Orders: Inspect non-delivered or pending order statuses to see what share of orders remains incomplete.
+- Regional Distribution: Compare order volumes across Brazilian states (customer_state).
+- AOV Sensitivity to Filters: Evaluate whether Average Order Value shifts noticeably when filtering by product category or state.
+- Analytical Caution: Do not infer root causes or profitability solely from visual patterns. High sales or high order volume in a state or category does not automatically indicate higher profit because operational costs, shipping/freight, and profit margins are not modeled here.
+
+5. LICENSE & REPOSITORY GOVERNANCE
+- Dataset License
